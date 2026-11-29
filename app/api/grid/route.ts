@@ -197,14 +197,13 @@ export async function GET() {
       if (totalMw > 0) {
         generation = combined
           .map((item) => ({
-            fuel: item.fuel,
+            fuel: "fuel" in item ? item.fuel : item.label,
             mw: Math.round(item.mw),
             sharePct: Number(((item.mw / totalMw) * 100).toFixed(1)),
             category: item.category,
           }))
           .sort((a, b) => b.mw - a.mw);
       }
-    }
 
     if (prices.length === 0 && generation.length === 0) {
       return NextResponse.json(

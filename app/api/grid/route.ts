@@ -43,12 +43,42 @@ function getFallbackData(debugReason?: string) {
   });
 
   const generation: FuelMixItem[] = [
-    { fuel: "Wind (Onshore & Offshore)", mw: 12450, sharePct: 38.4, category: "zero-carbon" },
-    { fuel: "Gas (CCGT)", mw: 8920, sharePct: 27.5, category: "thermal" },
-    { fuel: "Nuclear", mw: 4610, sharePct: 14.2, category: "zero-carbon" },
-    { fuel: "European Interconnectors", mw: 3480, sharePct: 10.7, category: "interconnector" },
-    { fuel: "Biomass", mw: 1980, sharePct: 6.1, category: "zero-carbon" },
-    { fuel: "Hydro & Storage", mw: 1010, sharePct: 3.1, category: "zero-carbon" },
+    {
+      fuel: "Wind (Onshore & Offshore)",
+      mw: 12450,
+      sharePct: 38.4,
+      category: "zero-carbon",
+    },
+    {
+      fuel: "Gas (CCGT)",
+      mw: 8920,
+      sharePct: 27.5,
+      category: "thermal",
+    },
+    {
+      fuel: "Nuclear",
+      mw: 4610,
+      sharePct: 14.2,
+      category: "zero-carbon",
+    },
+    {
+      fuel: "European Interconnectors",
+      mw: 3480,
+      sharePct: 10.7,
+      category: "interconnector",
+    },
+    {
+      fuel: "Biomass",
+      mw: 1980,
+      sharePct: 6.1,
+      category: "zero-carbon",
+    },
+    {
+      fuel: "Hydro & Storage",
+      mw: 1010,
+      sharePct: 3.1,
+      category: "zero-carbon",
+    },
   ];
 
   return {
@@ -152,13 +182,25 @@ export async function GET() {
         string,
         { label: string; mw: number; category: FuelMixItem["category"] }
       > = {
-        WIND: { label: "Wind (Onshore & Offshore)", mw: 0, category: "zero-carbon" },
+        WIND: {
+          label: "Wind (Onshore & Offshore)",
+          mw: 0,
+          category: "zero-carbon",
+        },
         CCGT: { label: "Gas (CCGT)", mw: 0, category: "thermal" },
         NUCLEAR: { label: "Nuclear", mw: 0, category: "zero-carbon" },
         BIOMASS: { label: "Biomass", mw: 0, category: "zero-carbon" },
         SOLAR: { label: "Solar", mw: 0, category: "zero-carbon" },
-        NPSHYD: { label: "Hydro & Pumped Storage", mw: 0, category: "zero-carbon" },
-        PS: { label: "Hydro & Pumped Storage", mw: 0, category: "zero-carbon" },
+        NPSHYD: {
+          label: "Hydro & Pumped Storage",
+          mw: 0,
+          category: "zero-carbon",
+        },
+        PS: {
+          label: "Hydro & Pumped Storage",
+          mw: 0,
+          category: "zero-carbon",
+        },
         OCGT: { label: "Peaking Gas (OCGT)", mw: 0, category: "thermal" },
         OTHER: { label: "Other & Embedded", mw: 0, category: "thermal" },
       };
@@ -170,7 +212,9 @@ export async function GET() {
         const code = String(item.fuelType ?? "").toUpperCase();
         const val = Math.max(
           0,
-          Number(item.currentUsage ?? item.halfHourUsage ?? item.generation ?? 0)
+          Number(
+            item.currentUsage ?? item.halfHourUsage ?? item.generation ?? 0
+          )
         );
         if (code.startsWith("INT")) {
           interconnectorMw += val;
@@ -204,6 +248,7 @@ export async function GET() {
           }))
           .sort((a, b) => b.mw - a.mw);
       }
+    }
 
     if (prices.length === 0 && generation.length === 0) {
       return NextResponse.json(
